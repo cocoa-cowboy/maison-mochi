@@ -1,212 +1,113 @@
-<html>
+<!DOCTYPE html>
+<html lang="en" data-flavor="powder">
 <head>
-        <title>Maison Mochi</title>
-        <link rel="stylesheet" href="hero style.css">
-        <link rel="icon" type="image/x-icon" href="IMG/Mochi.png">
-        <link href='https://fonts.googleapis.com/css?family=Poppins' rel='stylesheet'>
-        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contact – Maison Mochi</title>
+  <meta name="description" content="Book a Maison Mochi model.">
+  <link rel="icon" type="image/png" href="IMG/Mochi.png">
+  <link rel="preload" href="fonts/bodoni-moda-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/style.css">
+  <!-- Mark that JavaScript is on (so entrance animations can start hidden),
+       with a safety net that shows everything after 3 seconds regardless. -->
+  <script>document.documentElement.classList.add('js');setTimeout(function(){document.documentElement.classList.add('is-ready')},3000);</script>
+  <script src="js/looks.js" defer></script>
+  <script src="js/galleries.js" defer></script>
+  <script src="js/main.js" defer></script>
 </head>
-    <style>
-        .blockbut {
-          font-family: 'poppins';
-          font-weight: bolder;
-          text-decoration: none;
-          width: 100%;
-          border: none;
-          background-color: darkolivegreen;
-          color: floralwhite;
-          padding: 14px 28px;
-          font-size: 16px;
-          cursor: pointer;
-          text-align: center;
-        }
-
-        .blockbut:hover {
-          background-color: floralwhite;
-          color: black;
-        }
-        .block {
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            height: 200px;
-            border-radius: 10px;
-            background-color: floralwhite;
-            margin: 30px;
-        }
-        .center {
-            margin: 0;
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            -ms-transform: translate(-50%, -50%);
-            transform: translate(-50%, -50%);
-        }
-        .fa {
-            padding: 20px;
-            padding-right:45px;
-            font-size: 30px;
-            width: 50px;
-            text-align: center;
-            text-decoration: none;
-            margin: 5px 2px;
-        }
-        .fa:hover {
-            opacity: 0.7;
-        }            
-        .fa-instagram {
-            background: none;
-            color: floralwhite;
-        }
-        * {
-            box-sizing: border-box;
-        }
-
-        input[type=text], select, textarea {
-            width: 100%;
-            padding: 12px;
-            border: 1px solid #ccc;
-            border-radius: 4px;
-            resize: vertical;
-        }
-
-        label {
-          padding: 12px 12px 12px 0;
-          display: inline-block;
-        }
-
-        input[type=submit] {
-          background-color: darkolivegreen;
-          color: white;
-          padding: 12px 20px;
-          border: none;
-          border-radius: 4px;
-          cursor: pointer;
-          float: right;
-        }
-
-        input[type=submit]:hover {
-          background-color: darkolivegreen;
-        }
-
-        .container {
-          border-radius: 5px;
-          background-color: black;
-          padding: 100px;
-          margin: 50;
-        }
-
-        .col-25 {
-          float: left;
-          width: 25%;
-          margin-top: 6px;
-          background-color: black;
-          color: floralwhite;
-        }
-
-        .col-75 {
-          float: left;
-          width: 75%;
-          margin-top: 6px;
-        }
-        .row {  
-          font-family: 'helvetica';
-        }
-        /* Clear floats after the columns */
-        .row:after {
-          content: "";
-          display: table;
-          clear: both;
-        }
-
-        /* Responsive layout - when the screen is less than 600px wide, make the two columns stack on top of each other instead of next to each other */
-        @media screen and (max-width: 600px) {
-          .col-25, .col-75, input[type=submit] {
-            width: 100%;
-            margin-top: 0;
-          }
-        }      
-    </style>
 <body>
-    <div id="mySidebar" class="sidebar">
-        <a href="javascript:void(0)" class="closebtn" onclick="closeNav()">×</a>
-        <a href="index.html">MAISON MOCHI</a>/br
-        <a href="about.html">About</a>
-        <a href="current.html">Current</a>
-        <a href="past.html">Past</a>
-        <a href="client.html">Clients</a>
-        <a href="contact.html">Contact</a>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <a class="brand" href="index.html">Maison Mochi</a>
+    <div class="header-right">
+      <p class="flavor-tag is-empty" aria-hidden="true"><i class="dot"></i><span class="flavor-name"></span></p>
+      <button class="menu-btn" type="button" data-menu-open aria-haspopup="dialog" aria-expanded="false" aria-controls="menu"><span class="u">Menu</span></button>
+    </div>
+  </header>
+
+  <dialog class="menu" id="menu" aria-label="Site menu">
+    <div class="menu-inner">
+      <div class="menu-top">
+        <a class="brand" href="index.html">Maison Mochi</a>
+        <button class="tbtn" type="button" data-menu-close>Close</button>
       </div>
-      
-      <div id="main">
-        <button class="openbtn" onclick="openNav()">☰</button>  
+      <nav class="menu-nav" aria-label="Main">
+        <ul class="menu-list">
+          <li style="--i:0"><a href="index.html" data-preview="IMG/woman%20lying%20on%20table%20in%20all%20black%20dress%20and%20heels%20with%20faux%20egg%20on%20heels.jpg">Home</a></li>
+          <li style="--i:1"><a href="about.html" data-preview="IMG/willem%20dafoe%20posing%20with%20hands%20crossed.jpg">About</a></li>
+          <li style="--i:2"><a href="current.html" data-preview="IMG/woman%20in%20flowing%20dress.jpg">Current<sup>27</sup></a></li>
+          <li style="--i:3"><a href="past.html" data-preview="IMG/model%20with%20oversized%20flower%20in%20hand.jpg">Past<sup>8</sup></a></li>
+          <li style="--i:4"><a href="client.html" data-preview="IMG/three%20women%20in%20red%20and%20black%20dresses.jpg">Clients</a></li>
+          <li style="--i:5"><a href="contact.html" data-preview="IMG/woman%20in%20pink%20dress%20and%20pumps%20leaning%20inside%20large%20box.jpg" aria-current="page">Contact</a></li>
+        </ul>
+        <figure class="menu-preview" aria-hidden="true"><img alt=""></figure>
+      </nav>
+      <div class="menu-foot"><a class="u" href="https://www.instagram.com" rel="noopener">Instagram</a></div>
+    </div>
+  </dialog>
+
+  <main id="main" class="page">
+    <header class="page-head" data-flavor="powder">
+      <h1 class="page-title"><span class="rise"><span>Contact</span></span></h1>
+    </header>
+
+    <div class="contact">
+      <div class="contact-aside">
+        <p>Tell us who you’d like to book, for what and when, and we’ll reach out.</p>
       </div>
 
-   <div class="heroheader"><h1>Contact</h1><p>Fill out and we will reach out.</p></div>
-   <div class="container">
-    <form action="/action_page.php">
-      <div class="row">
-        <div class="col-25">
-          <label for="fname">First Name</label>
+      <!-- To receive messages, add your Formspree address: data-endpoint="https://formspree.io/f/xxxxxx" -->
+      <form class="form" data-endpoint="" novalidate>
+        <div class="field">
+          <input id="fname" name="firstname" type="text" autocomplete="given-name" placeholder=" " required>
+          <label for="fname">First name</label>
+          <p class="err">Enter your first name.</p>
         </div>
-        <div class="col-75">
-          <input type="text" id="fname" name="firstname" placeholder="Your name..">
+        <div class="field">
+          <input id="lname" name="lastname" type="text" autocomplete="family-name" placeholder=" ">
+          <label for="lname">Last name</label>
         </div>
-      </div>
-      <div class="row">
-        <div class="col-25">
-          <label for="lname">Last Name</label>
+        <div class="field wide">
+          <input id="email" name="email" type="email" autocomplete="email" placeholder=" " required>
+          <label for="email">Email</label>
+          <p class="err">Enter an email address, like name@studio.com.</p>
         </div>
-        <div class="col-75">
-          <input type="text" id="lname" name="lastname" placeholder="Your last name..">
-        </div>
-      </div>
-      <div class="row">
-        <div class="col-25">
-          <label for="country">Country</label>
-        </div>
-        <div class="col-75">
+        <div class="field wide">
           <select id="country" name="country">
             <option value="italy">Italy</option>
             <option value="great britain">Great Britain</option>
             <option value="usa">USA</option>
             <option value="other">Other</option>
           </select>
+          <label for="country">Country</label>
         </div>
-      </div>
-      <div class="row">
-        <div class="col-25">
-          <label for="subject">Subject</label>
+        <div class="field wide">
+          <textarea id="message" name="message" placeholder=" " required></textarea>
+          <label for="message">Message</label>
+          <p class="err">Tell us a little about the booking.</p>
         </div>
-        <div class="col-75">
-          <textarea id="subject" name="subject" placeholder="Write something.." style="height:200px"></textarea>
+        <div class="form-foot wide">
+          <button class="btn" type="submit"><span>Send inquiry</span></button>
+          <p class="form-status" role="status"></p>
         </div>
-      </div>
-      <div class="row">
-        <input type="submit" value="Submit">
-      </div>
-    </form>
-  </div>
-  <div>
-    <a href="index.html">
-      <button class="blockbut">Home</button>
-    </a>
-</div>
-    <div class="footer">
-        <a href="https://www.instagram.com" class="fa fa-instagram"></a>
-    </div>
-<script>
-    // Sidebar
-    function openNav() {
-        document.getElementById("mySidebar").style.width = "250px";
-        document.getElementById("main").style.marginLeft = "250px";
-    }
+      </form>
 
-    function closeNav() {
-        document.getElementById("mySidebar").style.width = "0";
-        document.getElementById("main").style.marginLeft= "0";
-    }
-    
-</script>
+      <div class="sent" hidden>
+        <h2 class="sent-title" tabindex="-1">Thank you.</h2>
+        <p class="sent-body"></p>
+        <button class="tbtn" type="button" data-reset>Write another inquiry</button>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <a class="brand" href="index.html">Maison Mochi</a>
+    <nav aria-label="Footer">
+      <a class="u" href="contact.html">Contact</a>
+      <a class="u" href="https://www.instagram.com" rel="noopener">Instagram</a>
+    </nav>
+    <small>© <span data-year>2026</span> Maison Mochi</small>
+  </footer>
 </body>
 </html>

@@ -1,136 +1,77 @@
-<html>
+<!DOCTYPE html>
+<html lang="en" data-flavor="powder">
 <head>
-        <title>Maison Mochi</title>
-        <link rel="stylesheet" href="hero style.css">
-        <link rel="icon" type="image/x-icon" href="IMG/Mochi.png">
-        <link href='https://fonts.googleapis.com/css?family=Poppins' rel='stylesheet'>
-        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Clients – Maison Mochi</title>
+  <meta name="description" content="Fashion houses Maison Mochi models have walked for.">
+  <link rel="icon" type="image/png" href="IMG/Mochi.png">
+  <link rel="preload" href="fonts/bodoni-moda-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/style.css">
+  <!-- Mark that JavaScript is on (so entrance animations can start hidden),
+       with a safety net that shows everything after 3 seconds regardless. -->
+  <script>document.documentElement.classList.add('js');setTimeout(function(){document.documentElement.classList.add('is-ready')},3000);</script>
+  <script src="js/looks.js" defer></script>
+  <script src="js/galleries.js" defer></script>
+  <script src="js/main.js" defer></script>
 </head>
-    <style>
-            .blockbut {
-          font-family: 'poppins';
-          font-weight: bolder;
-          text-decoration: none;
-          width: 100%;
-          border: none;
-          background-color: darkolivegreen;
-          color: floralwhite;
-          padding: 14px 28px;
-          font-size: 16px;
-          cursor: pointer;
-          text-align: center;
-        }
-
-        .blockbut:hover {
-          background-color: floralwhite;
-          color: black;
-        }
-        .block {
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            height: 200px;
-            border-radius: 10px;
-            background-color: floralwhite;
-            margin: 30px;
-        }
-        .center {
-            margin: 0;
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            -ms-transform: translate(-50%, -50%);
-            transform: translate(-50%, -50%);
-        }
-        .fa {
-            padding: 20px;
-            padding-right:45px;
-            font-size: 30px;
-            width: 50px;
-            text-align: center;
-            text-decoration: none;
-            margin: 5px 2px;
-        }
-        .fa:hover {
-            opacity: 0.7;
-        }            
-        .fa-instagram {
-            background: none;
-            color: floralwhite;
-        }
-        * {
-            box-sizing: border-box;
-        }
-
-        
-    </style>
 <body>
-    <div id="mySidebar" class="sidebar">
-        <a href="javascript:void(0)" class="closebtn" onclick="closeNav()">×</a>
-        <a href="index.html">MAISON MOCHI</a>/br
-        <a href="about.html">About</a>
-        <a href="current.html">Current</a>
-        <a href="past.html">Past</a>
-        <a href="client.html">Clients</a>
-        <a href="contact.html">Contact</a>
-      </div>
-      <div id="main">
-        <button class="openbtn" onclick="openNav()">☰</button>  
-      </div>
-   <div class="heroheader"><h1>Clients</h1></div>
-   <div class="row">
-    <div class="column">
-      <img src="IMG/prada.svg" alt="prada-logo" style="width:100%">
-    </div>
-    <div class="column">
-      <img src="IMG/hermes.svg" alt="hermes-logo" style="width:100%">
-    </div>
-    <div class="column">
-      <img src="IMG/versace.svg" alt="versace-logo" style="width:100%">
-    </div>
-  </div>
-  <div class="row">
-    <div class="column">
-      <img src="IMG/fendi.svg" alt="fendi-logo" style="width:100%">
-    </div>
-    <div class="column">
-      <img src="IMG/louis-vuitton.svg" alt="louis-vuitton-logo" style="width:100%">
-    </div>
-    <div class="column">
-      <img src="IMG/yves-saint-laurent.svg" alt="yves-saint-laurent-logo" style="width:100%">
-    </div>
-  </div>
-  <div class="row">
-    <div class="column">
-      <img src="IMG/dior.svg" alt="dior-logo" style="width:100%">
-    </div>
-    <div class="column">
-      <img src="IMG/gucci.svg" alt="gucci-logo" style="width:100%">
-    </div>
-    <div class="column">
-      <img src="IMG/chanel.svg" alt="chanel-logo" style="width:100%">
-    </div>
-  </div>
-  <div>
-    <a href="index.html">
-      <button class="blockbut">Home</button>
-    </a>
-</div>
-    <div class="footer">
-        <a href="https://www.instagram.com" class="fa fa-instagram"></a>
-    </div>
-<script>
-    // Sidebar
-    function openNav() {
-        document.getElementById("mySidebar").style.width = "250px";
-        document.getElementById("main").style.marginLeft = "250px";
-    }
+  <a class="skip" href="#main">Skip to content</a>
 
-    function closeNav() {
-        document.getElementById("mySidebar").style.width = "0";
-        document.getElementById("main").style.marginLeft= "0";
-    }
-    
-</script>
+  <header class="site-header">
+    <a class="brand" href="index.html">Maison Mochi</a>
+    <div class="header-right">
+      <p class="flavor-tag is-empty" aria-hidden="true"><i class="dot"></i><span class="flavor-name"></span></p>
+      <button class="menu-btn" type="button" data-menu-open aria-haspopup="dialog" aria-expanded="false" aria-controls="menu"><span class="u">Menu</span></button>
+    </div>
+  </header>
+
+  <dialog class="menu" id="menu" aria-label="Site menu">
+    <div class="menu-inner">
+      <div class="menu-top">
+        <a class="brand" href="index.html">Maison Mochi</a>
+        <button class="tbtn" type="button" data-menu-close>Close</button>
+      </div>
+      <nav class="menu-nav" aria-label="Main">
+        <ul class="menu-list">
+          <li style="--i:0"><a href="index.html" data-preview="IMG/woman%20lying%20on%20table%20in%20all%20black%20dress%20and%20heels%20with%20faux%20egg%20on%20heels.jpg">Home</a></li>
+          <li style="--i:1"><a href="about.html" data-preview="IMG/willem%20dafoe%20posing%20with%20hands%20crossed.jpg">About</a></li>
+          <li style="--i:2"><a href="current.html" data-preview="IMG/woman%20in%20flowing%20dress.jpg">Current<sup>27</sup></a></li>
+          <li style="--i:3"><a href="past.html" data-preview="IMG/model%20with%20oversized%20flower%20in%20hand.jpg">Past<sup>8</sup></a></li>
+          <li style="--i:4"><a href="client.html" data-preview="IMG/three%20women%20in%20red%20and%20black%20dresses.jpg" aria-current="page">Clients</a></li>
+          <li style="--i:5"><a href="contact.html" data-preview="IMG/woman%20in%20pink%20dress%20and%20pumps%20leaning%20inside%20large%20box.jpg">Contact</a></li>
+        </ul>
+        <figure class="menu-preview" aria-hidden="true"><img alt=""></figure>
+      </nav>
+      <div class="menu-foot"><a class="u" href="https://www.instagram.com" rel="noopener">Instagram</a></div>
+    </div>
+  </dialog>
+
+  <main id="main" class="page">
+    <header class="page-head" data-flavor="powder">
+      <h1 class="page-title"><span class="rise"><span>Clients</span></span></h1>
+    </header>
+
+    <ul class="houses">
+      <li>Prada</li>
+      <li>Hermès</li>
+      <li>Versace</li>
+      <li>Fendi</li>
+      <li>Louis Vuitton</li>
+      <li>Yves Saint Laurent</li>
+      <li>Dior</li>
+      <li>Gucci</li>
+      <li>Chanel</li>
+    </ul>
+  </main>
+
+  <footer class="site-footer">
+    <a class="brand" href="index.html">Maison Mochi</a>
+    <nav aria-label="Footer">
+      <a class="u" href="contact.html">Contact</a>
+      <a class="u" href="https://www.instagram.com" rel="noopener">Instagram</a>
+    </nav>
+    <small>© <span data-year>2026</span> Maison Mochi</small>
+  </footer>
 </body>
 </html>

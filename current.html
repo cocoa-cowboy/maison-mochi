@@ -1,212 +1,73 @@
-<html>
+<!DOCTYPE html>
+<html lang="en" data-flavor="powder">
 <head>
-        <title>Maison Mochi</title>
-        <link rel="stylesheet" href="hero style.css">
-        <link rel="icon" type="image/x-icon" href="IMG/Mochi.png">
-        <link href='https://fonts.googleapis.com/css?family=Poppins' rel='stylesheet'>
-        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Current – Maison Mochi</title>
+  <meta name="description" content="The current Maison Mochi collection: 27 looks.">
+  <link rel="icon" type="image/png" href="IMG/Mochi.png">
+  <link rel="preload" href="fonts/bodoni-moda-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/style.css">
+  <!-- Mark that JavaScript is on (so entrance animations can start hidden),
+       with a safety net that shows everything after 3 seconds regardless. -->
+  <script>document.documentElement.classList.add('js');setTimeout(function(){document.documentElement.classList.add('is-ready')},3000);</script>
+  <script src="js/looks.js" defer></script>
+  <script src="js/galleries.js" defer></script>
+  <script src="js/main.js" defer></script>
 </head>
-    <style>
-        .blockbut {
-          font-family: 'poppins';
-          font-weight: bolder;
-          text-decoration: none;
-          width: 100%;
-          border: none;
-          background-color: darkolivegreen;
-          color: floralwhite;
-          padding: 14px 28px;
-          font-size: 16px;
-          cursor: pointer;
-          text-align: center;
-        }
-
-        .blockbut:hover {
-          background-color: floralwhite;
-          color: black;
-        }
-        .block {
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            height: 200px;
-            border-radius: 10px;
-            background-color: floralwhite;
-            margin: 30px;
-        }
-        .center {
-            margin: 0;
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            -ms-transform: translate(-50%, -50%);
-            transform: translate(-50%, -50%);
-        }
-        .fa {
-            padding: 20px;
-            padding-right:45px;
-            font-size: 30px;
-            width: 50px;
-            text-align: center;
-            text-decoration: none;
-            margin: 5px 2px;
-        }
-
-        .fa:hover {
-            opacity: 0.7;
-        }            
-        .fa-instagram {
-            background: none;
-            color: floralwhite;
-        }
-        * {
-  box-sizing: border-box;
-}
-
-body {
-  margin: 0;
-  font-family: Arial;
-}
-
-.header {
-  text-align: center;
-  padding: 32px;
-}
-
-.row {
-  display: -ms-flexbox; /* IE10 */
-  display: flex;
-  -ms-flex-wrap: wrap; /* IE10 */
-  flex-wrap: wrap;
-  padding: 0 4px;
-  margin-bottom: 10px;
-}
-
-/* Create four equal columns that sits next to each other */
-.column {
-  -ms-flex: 25%; /* IE10 */
-  flex: 25%;
-  max-width: 25%;
-  padding: 0 4px;
-}
-
-.column img {
-  margin-top: 8px;
-  vertical-align: middle;
-  width: 100%;
-}
-
-/* Responsive layout - makes a two column-layout instead of four columns */
-@media screen and (max-width: 800px) {
-  .column {
-    -ms-flex: 50%;
-    flex: 50%;
-    max-width: 50%;
-  }
-}
-
-/* Responsive layout - makes the two columns stack on top of each other instead of next to each other */
-@media screen and (max-width: 600px) {
-  .column {
-    -ms-flex: 100%;
-    flex: 100%;
-    max-width: 100%;
-  }
-}
-    </style>
 <body>
-    <div id="mySidebar" class="sidebar">
-        <a href="javascript:void(0)" class="closebtn" onclick="closeNav()">×</a>
-        <a href="index.html">MAISON MOCHI</a>/br
-        <a href="about.html">About</a>
-        <a href="current.html">Current</a>
-        <a href="past.html">Past</a>
-        <a href="client.html">Clients</a>
-        <a href="contact.html">Contact</a>
-      </div>
-      
-      <div id="main">
-        <button class="openbtn" onclick="openNav()">☰</button>  
-      </div>
- 
-   <div class="heroheader"><h1>Current</h1></div>
-   <div class="row"> 
-    <div class="column">
-      <img src="IMG/woman in flowing dress.jpg" alt="woman in flowing dress" style="width:100%">
-      <img src="IMG/man standing on table.jpg" alt="man standing on table" style="width:100%">
-      <img src="IMG/willem dafoe posing with hands crossed.jpg" alt="willem dafoe posing with hands crossed" style="width:100%">
-      <img src="IMG/willem dafoe posing hands on hips crossed legs.jpg" alt="willem dafoe posing hands on hips crossed legs" style="width:100%">
-      <img src="IMG/willem dafoe hand in pocket pointing finger.jpg" alt="willem dafoe hand in pocket pointing finger" style="width:100%">
-      <img src="IMG/willem dafoe lounging in large box.jpg" alt="willem dafoe lounging in large box" style="width:100%">
+  <a class="skip" href="#main">Skip to content</a>
 
-  </div>
-  <div class="column">
-      <img src="IMG/two women posing in their pattern dresses.jpg" alt="two women posing in their pattern dresses" style="width:100%">
-      <img src="IMG/man wearing black outfit with silver leg armor.jpg" alt="man wearing black outfit with silver leg armor" style="width:100%">
-      <img src="IMG/woman in yellow dress and shoes posing on table.jpg" alt="woman in yellow dress and shoes posing on table" style="width:100%">
-      <img src="IMG/woman in pink dress and pumps leaning inside large box.jpg" alt="woman in pink dress and pumps leaning inside large box" style="width:100%">
-      <img src="IMG/willem dafoe standing in gray suit and heart socks.jpg" alt="willem dafoe standing in gray suit and heart socks" style="width:100%">
-      <img src="IMG/solange standing in white jumper with black shoes and handbag.jpg" alt="solange standing in white jumper with black shoes and handbag" style="width:100%">
-  </div> 
-  <div class="column">
-      <img src="IMG/solange in all black.jpg" alt="solange in all black" style="width:100%">
-      <img src="IMG/african american woman with freeform hairstyle wearing all black.jpg" alt="african american woman with freeform hairstyle wearing all black" style="width:100%">
-      <img src="IMG/two women in flowing black dresses.jpg" alt="two women in flowing black dresses" style="width:100%">
-      <img src="IMG/woman in black and brown outfit standing on pillows.jpg" alt="woman in black and brown outfit standing on pillows" style="width:100%">
-      <img src="IMG/woman wearing black shirt with white and blue pattern dress and scarf.jpg" alt="woman wearing black shirt with white and blue pattern dress and scarf" style="width:100%">
-      <img src="IMG/woman in black shirt with patterned white and black dress.jpg" alt="woman in black shirt with patterned white and black dress" style="width:100%">
-    
-  </div>
-  <div class="column">
-      <img src="IMG/woman posing in yellow and gold dress with white gloves.jpg" alt="woman posing in yellow and gold dress with white gloves" style="width:100%">
-      <img src="IMG/man in red outfit with white polka dots and black boots.jpg" alt="man in red outfit with white polka dots and black boots" style="width:100%">
-      <img src="IMG/three women in red and black dresses.jpg" alt="three women in red and black dresses" style="width:100%">
-      <img src="IMG/two women in black shirts with patterned white and black dresses.jpg" alt="two women in black shirts with patterned white and black dresses" style="width:100%">
-      <img src="IMG/woman in black shirt with burgundy flowing dress.jpg" alt="woman in black shirt with burgundy flowing dress" style="width:100%">
-      <img src="IMG/woman in flowing dress.jpg" alt="woman in flowing dress" style="width:100%">
-      <img src="IMG/boy in duster coat and sneakers laying on cushioned bench.jpg" alt="boy in duster coat and sneakers laying on cushioned bench" style="width:100%">
-      <img src="IMG/two women posing in pattern dresses.jpg" alt="two women posing in pattern dresses" style="width:100%">
-  </div> 
-   </div>
-   <div>
-    <a href="past.html">
-      <button class="blockbut">Past</button>
-    </a>
-</div>
-    <div class="footer">
-        <a href="https://www.instagram.com" class="fa fa-instagram"></a>
+  <header class="site-header">
+    <a class="brand" href="index.html">Maison Mochi</a>
+    <div class="header-right">
+      <p class="flavor-tag is-empty" aria-hidden="true"><i class="dot"></i><span class="flavor-name"></span></p>
+      <button class="menu-btn" type="button" data-menu-open aria-haspopup="dialog" aria-expanded="false" aria-controls="menu"><span class="u">Menu</span></button>
     </div>
-<script>
-    // Sidebar
-    function openNav() {
-        document.getElementById("mySidebar").style.width = "250px";
-        document.getElementById("main").style.marginLeft = "250px";
-    }
+  </header>
 
-    function closeNav() {
-        document.getElementById("mySidebar").style.width = "0";
-        document.getElementById("main").style.marginLeft= "0";
-    }
-    // Hero Slideshow
-    let slideIndex = 0;
-        showSlides();
-    function showSlides() {
-        let i;
-        let slides = document.getElementsByClassName("mySlides");
-        let dots = document.getElementsByClassName("dot");
-        for (i = 0; i < slides.length; i++) {
-        slides[i].style.display = "none";  
-        }
-        slideIndex++;
-        if (slideIndex > slides.length) {slideIndex = 1}    
-        for (i = 0; i < dots.length; i++) {
-        dots[i].className = dots[i].className.replace(" active", "");
-        }
-        slides[slideIndex-1].style.display = "block";  
-        dots[slideIndex-1].className += " active";
-        setTimeout(showSlides, 7000); // Change image every 7 seconds
-    }
-    // Change image every 5 seconds
-            </script>
+  <dialog class="menu" id="menu" aria-label="Site menu">
+    <div class="menu-inner">
+      <div class="menu-top">
+        <a class="brand" href="index.html">Maison Mochi</a>
+        <button class="tbtn" type="button" data-menu-close>Close</button>
+      </div>
+      <nav class="menu-nav" aria-label="Main">
+        <ul class="menu-list">
+          <li style="--i:0"><a href="index.html" data-preview="IMG/woman%20lying%20on%20table%20in%20all%20black%20dress%20and%20heels%20with%20faux%20egg%20on%20heels.jpg">Home</a></li>
+          <li style="--i:1"><a href="about.html" data-preview="IMG/willem%20dafoe%20posing%20with%20hands%20crossed.jpg">About</a></li>
+          <li style="--i:2"><a href="current.html" data-preview="IMG/woman%20in%20flowing%20dress.jpg" aria-current="page">Current<sup>27</sup></a></li>
+          <li style="--i:3"><a href="past.html" data-preview="IMG/model%20with%20oversized%20flower%20in%20hand.jpg">Past<sup>8</sup></a></li>
+          <li style="--i:4"><a href="client.html" data-preview="IMG/three%20women%20in%20red%20and%20black%20dresses.jpg">Clients</a></li>
+          <li style="--i:5"><a href="contact.html" data-preview="IMG/woman%20in%20pink%20dress%20and%20pumps%20leaning%20inside%20large%20box.jpg">Contact</a></li>
+        </ul>
+        <figure class="menu-preview" aria-hidden="true"><img alt=""></figure>
+      </nav>
+      <div class="menu-foot"><a class="u" href="https://www.instagram.com" rel="noopener">Instagram</a></div>
+    </div>
+  </dialog>
+
+  <main id="main" class="page">
+    <header class="page-head" data-flavor="powder">
+      <h1 class="page-title"><span class="rise"><span>Current</span></span></h1>
+      <p class="page-sub">27 looks. Open any look to see it full size.</p>
+      <div class="switch" role="group" aria-label="Layout" data-view-switch data-target="#looks">
+        <button type="button" data-view="grid" aria-pressed="true">Grid</button>
+        <button type="button" data-view="index" aria-pressed="false">Index</button>
+        <span class="pill" aria-hidden="true"></span>
+      </div>
+    </header>
+
+    <div id="looks" data-gallery="grid" data-set="current"></div>
+  </main>
+
+  <footer class="site-footer">
+    <a class="brand" href="index.html">Maison Mochi</a>
+    <nav aria-label="Footer">
+      <a class="u" href="contact.html">Contact</a>
+      <a class="u" href="https://www.instagram.com" rel="noopener">Instagram</a>
+    </nav>
+    <small>© <span data-year>2026</span> Maison Mochi</small>
+  </footer>
 </body>
 </html>
