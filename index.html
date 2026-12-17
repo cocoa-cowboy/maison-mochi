@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-flavor="powder">
+<html lang="en" data-flavor="sesame">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -10,7 +10,7 @@
   <link rel="stylesheet" href="css/style.css">
   <!-- Mark that JavaScript is on (so entrance animations can start hidden),
        with a safety net that shows everything after 3 seconds regardless. -->
-  <script>document.documentElement.classList.add('js');setTimeout(function(){document.documentElement.classList.add('is-ready')},3000);</script>
+  <script>document.documentElement.classList.add('js','is-arriving');setTimeout(function(){document.documentElement.classList.add('is-ready');document.documentElement.classList.remove('is-arriving')},3000);</script>
   <script src="js/looks.js" defer></script>
   <script src="js/galleries.js" defer></script>
   <script src="js/main.js" defer></script>

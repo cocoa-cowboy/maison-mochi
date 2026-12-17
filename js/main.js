@@ -5,7 +5,7 @@
      1  Flavours      the page tints to the mochi of the look in view
      2  Header        hides on the way down, returns on the way up
      3  Menu          full-screen menu with a photo preview per link
-     4  Hero          masthead letters, mochi-shaped reveal, slideshow
+     4  Hero          masthead, slideshow
      5  Galleries     builds every [data-gallery] (see galleries.js)
      6  Grid / Index  the layout switch on the Current page
      7  Contact form  floating labels, validation, a sent state
@@ -23,7 +23,7 @@
   const swaps = new WeakMap();
   function swapText(el, text) {
     if (!el || el.textContent === text) return;
-    if (reduce.matches || !el.animate) { el.textContent = text; return; }
+    if (reduce.matches || !el.animate || root.classList.contains('is-arriving')) { el.textContent = text; return; }
     const token = {};
     swaps.set(el, token);
     el.animate([{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'translateY(-35%)' }],
@@ -42,7 +42,7 @@
      it crosses the middle of the screen. CSS does the colour fade.           */
   const tag = $('.flavor-tag');
   const tagName = $('.flavor-name');
-  let flavor = root.dataset.flavor || 'powder';
+  let flavor = 'powder';   // what the header tag shows; the page itself may open already tinted
 
   MM.setFlavor = (f) => {
     if (!f || f === flavor || !MM.flavors[f]) return;
@@ -117,12 +117,6 @@
   /* 4 · Hero (home page) ------------------------------------------------------ */
   const hero = $('.hero');
   if (hero) {
-    // Split the masthead into letters so they can rise one after another
-    const line = $('.mast-line', hero);
-    line.setAttribute('aria-hidden', 'true');
-    line.innerHTML = [...line.textContent].map((ch, i) =>
-      ch === ' ' ? ' ' : `<span class="ml" style="--i:${i}">${ch}</span>`).join('');
-
     const looks = MM.looks.hero;
     const slides = $$('.hero-slide', hero);
     const title = $('.hc-title', hero);
@@ -168,8 +162,8 @@
       pauseBtn.firstElementChild.textContent = 'Play';
     }
 
-    // Start the timer once the opening reveal has played
-    const start = () => setTimeout(restartBar, reduce.matches ? 0 : 2200);
+    // Start the timer once the first photo is ready
+    const start = () => restartBar();
     if (root.classList.contains('is-ready')) start();
     else new MutationObserver((_, mo) => {
       if (root.classList.contains('is-ready')) { mo.disconnect(); start(); }
@@ -282,10 +276,13 @@
   /* Footer year + ready ----------------------------------------------------------- */
   $$('[data-year]').forEach((el) => { el.textContent = new Date().getFullYear(); });
 
-  // Reveal the page once the fonts and the first big photo are ready
+  // Mark the page ready once the fonts and the first big photo are in (starts the slideshow timer)
   const firstImg = $('.hero-slide') || $('.about-fig img');
   Promise.race([
     Promise.all([document.fonts?.ready, firstImg?.decode?.().catch(() => {})]),
     new Promise((r) => setTimeout(r, 2000)),
   ]).then(() => requestAnimationFrame(() => root.classList.add('is-ready')));
+
+  // Arrival over: from here on, flavor changes and captions ease as usual
+  requestAnimationFrame(() => requestAnimationFrame(() => setTimeout(() => root.classList.remove('is-arriving'), 150)));
 })();

@@ -132,11 +132,13 @@ button { font: inherit; color: inherit; }
   clip: rect(0 0 0 0); white-space: nowrap;
 }
 
-/* Rising line: a word slides up from behind a mask once the page is ready */
+/* Arrival: while the page opens nothing eases in, it's simply there. main.js
+   lifts this a moment after it has set the opening flavor and photo. */
+.is-arriving, .is-arriving *, .is-arriving *::before, .is-arriving *::after { transition: none !important; }
+
+/* Page titles: set in place, no motion on load */
 .rise { display: block; overflow: clip; padding-bottom: .04em; }
 .rise > span { display: block; }
-.js .rise > span { transform: translateY(104%); }
-.is-ready .rise > span { transform: none; transition: transform 1.1s var(--ease-out) .15s; }
 
 
 /* 4 · Powder grain: a fine dusting over everything, like starch on mochi -- */
@@ -367,9 +369,6 @@ a:hover > .u, button:hover > .u, .u:hover, .u:focus-visible { background-size: 1
   letter-spacing: -.035em;
 }
 .mast-line { display: block; overflow: clip; padding: .02em 0 .06em; }
-.ml { display: inline-block; }
-.js .ml { transform: translateY(108%); }
-.is-ready .ml { transform: none; transition: transform 1.2s var(--ease-out) calc(var(--i) * 42ms + .2s); }
 
 .hero-stage {
   display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
@@ -380,16 +379,6 @@ a:hover > .u, button:hover > .u, .u:hover, .u:focus-visible { background-size: 1
   position: relative; margin: 0; overflow: hidden;
   height: 100%; aspect-ratio: 4 / 5;
   background: color-mix(in srgb, var(--ink) 10%, transparent);
-}
-/* The page-load moment: the photo appears as a small round mochi, holds,
-   then opens out to the full frame. */
-.js .hero-frame { clip-path: circle(0% at 50% 52%); }
-.is-ready .hero-frame { animation: mochi-open 1.9s var(--ease-out) .35s both; }
-@keyframes mochi-open {
-  0%   { clip-path: circle(0% at 50% 52%); }
-  38%  { clip-path: circle(15% at 50% 52%); animation-timing-function: cubic-bezier(.7, 0, .2, 1); }
-  52%  { clip-path: circle(15% at 50% 52%); animation-timing-function: cubic-bezier(.7, 0, .2, 1); }
-  100% { clip-path: circle(76% at 50% 52%); }
 }
 .hero-slide {
   position: absolute; inset: 0; width: 100%; height: 100%;
@@ -404,11 +393,6 @@ a:hover > .u, button:hover > .u, .u:hover, .u:focus-visible { background-size: 1
 }
 .hero-intro { max-width: 24ch; margin: 0; color: var(--muted); }
 .hero-side { justify-self: end; display: grid; gap: 14px; justify-items: end; text-align: right; }
-.js .hero-intro, .js .hero-side { opacity: 0; transform: translateY(10px); }
-.is-ready .hero-intro, .is-ready .hero-side {
-  opacity: 1; transform: none;
-  transition: opacity .9s var(--ease) 1.5s, transform 1.2s var(--ease-out) 1.5s;
-}
 .hero-cap { margin: 0; display: grid; gap: 4px; }
 .hero-cap .hc-title { font: 400 20px/1.2 var(--serif); }
 .hero-cap .hc-flavor { color: var(--muted); font-size: 14px; display: inline-flex; align-items: center; gap: 8px; justify-content: end; }

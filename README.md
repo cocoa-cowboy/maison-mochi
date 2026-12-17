@@ -43,7 +43,7 @@ All four open the same **lightbox**. In Chrome, Edge and Safari 18+ the photo mo
 
 ## Micro-interactions, and where to find them
 
-- **Page load (home):** the masthead letters rise one by one; the photo appears as a small round mochi, holds, then opens to full frame. `style.css` §8, `@keyframes mochi-open`.
+- **Page load:** nothing moves. The masthead, titles and first photo are simply there when the page opens.
 - **Hero slideshow:** slow cross-fade and zoom, a timer line instead of dots, and a Pause button (required for auto-moving content). Starts paused for people who've turned on reduced motion.
 - **Page-to-page:** pages cross-fade instead of flashing white (`@view-transition`, §20). No JavaScript.
 - **Menu:** full-screen, links rise in sequence, hovering a link previews a photo.

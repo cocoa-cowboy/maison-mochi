@@ -387,7 +387,15 @@
         if (!e.isIntersecting) return;
         io.unobserve(e.target);
         const im = e.target.querySelector('img');
-        loaded(im).then(() => e.target.classList.add('is-in'));
+        // Photos already on screen when the page opens just appear; the
+        // developing effect is for ones scrolled to
+        const opening = document.documentElement.classList.contains('is-arriving');
+        loaded(im).then(() => {
+          if (!opening) { e.target.classList.add('is-in'); return; }
+          im.style.transition = 'none';
+          e.target.classList.add('is-in');
+          requestAnimationFrame(() => requestAnimationFrame(() => { im.style.transition = ''; }));
+        });
       });
     }, { rootMargin: '0px 0px -10% 0px' });
     figs.forEach((f) => { io.observe(f); MM.watchFlavor?.(f); });
