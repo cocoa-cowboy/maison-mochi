@@ -887,3 +887,30 @@ dialog.lb.is-plain[open] { animation: lb-in .45s var(--ease-out); }
 .site-footer small, .form-foot p, .field .err, .menu-list a sup { font-size: 15px; }
 .menu-btn, .tbtn, .btn, .switch button { font-size: 16px; }
 .hero-intro, .hero-progress, .hero-cap .hc-flavor, .cap-meta { font-weight: 450; }
+
+
+/* 23 · Mobile fixes ------------------------------------------------------- */
+/* Header: fully opaque so nothing scrolls into view behind it, and the page
+   colour fills any gap above it during overscroll / toolbar changes. */
+html { background: var(--ground); }
+.site-header {
+  background: var(--ground);
+  -webkit-backdrop-filter: none; backdrop-filter: none;
+  transform: translateZ(0);
+}
+
+/* Hero timer bar: promote to its own layer so the 1px line doesn't shimmer */
+.hp-bar { flex: none; overflow: hidden; }
+.hp-bar span { will-change: transform; backface-visibility: hidden; }
+
+/* Touch screens have no hover, so text links keep their underline at rest */
+@media (hover: none) {
+  .u { background-size: 100% 1px; }
+}
+@media (max-width: 760px) {
+  .statement { padding-block: 72px; }
+  .statement .lede { margin-bottom: 28px; }
+  .statement .u-wrap { font-size: 17px; font-weight: 500; }
+  .statement .u-wrap .u { padding-bottom: 5px; }
+  .site-footer nav { gap: 28px; }
+}
