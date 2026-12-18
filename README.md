@@ -1,70 +1,64 @@
-# Maison Mochi, rebuilt
+# Maison Mochi
 
-A model house where every face is a mochi. Plain HTML, CSS and JavaScript: no frameworks, no build step, works on GitHub Pages as-is.
+A concept website for a model house where every model has a mochi for a face.
 
-## What's in the folder
+It's plain HTML, CSS and JavaScript. There are no frameworks and no build step, so it runs on GitHub Pages as it is.
+
+## Files
 
 ```
-index.html  about.html  current.html  past.html  client.html  contact.html
-css/style.css     every style on the site, in numbered sections
-js/looks.js       the list of looks (photo, title, flavor, size) — edit this to add looks
-js/galleries.js   the four gallery layouts + the lightbox
-js/main.js        menu, header, flavors, hero slideshow, Grid/Index switch, contact form
-fonts/            Bodoni Moda + Hanken Grotesk, self-hosted (free, open licence)
-IMG/              your photos, unchanged
+index.html          home
+about.html          about the house
+current.html        current looks (grid and index views)
+past.html           past looks
+client.html         clients
+contact.html        contact form
+css/style.css       all styles, in numbered sections
+js/looks.js         the list of looks
+js/galleries.js     the gallery layouts and the lightbox
+js/main.js          menu, header, colours, hero slideshow, contact form
+fonts/              Bodoni Moda and Hanken Grotesk (free, open licence)
+IMG/                photos
 ```
 
-To publish: copy these files over your repo, delete the old `hero style.css`, commit, push. Page names are unchanged, so existing links keep working. The brand-logo SVGs in `IMG/` are no longer used; keep or delete them.
+## Publishing
 
-## The big idea: flavors
+Push to `main`. GitHub Pages rebuilds the site automatically. Page names haven't changed, so existing links still work.
 
-Each look has a `flavor` in `js/looks.js` (the color of its mochi head: matcha, sakura, mango, ube, black sesame, vanilla, kinako). Whatever look is in the middle of the screen sets the page's colors, and the whole site fades into that flavor. The colors live in `css/style.css`, section 2; change a hex value there and it updates everywhere.
+## Editing
 
-How it works: `@property` registers `--ground`, `--ink` and `--accent` as real colors so CSS can animate them; JavaScript only flips `data-flavor="matcha"` on `<html>`.
+**Add a look.** Put the photo in `IMG/`, then add one line to `js/looks.js` with the file name, title, flavour and the photo's width and height in pixels. The sizes stop the layout from jumping while the photo loads.
 
-## Four gallery options
+**Change a colour.** Edit the flavour values in section 2 of `css/style.css`. Each one changes everywhere it's used.
 
-Every gallery is one HTML line. Change the word in `data-gallery` to swap layouts on any page:
+**Change a gallery layout.** Each gallery is one line of HTML. Change the value of `data-gallery` to `runway`, `grid`, `index` or `deck`:
 
 ```html
 <div data-gallery="grid" data-set="current"></div>
 ```
 
-| Option | Where it's used | What it does |
-|---|---|---|
-| `runway` | Home | Looks stand side by side on a shared floor line. Native sideways scroll (touch, trackpad, arrow keys), snap points, a progress line, Previous/Next, and click-and-drag for mice. |
-| `grid` | Current | An asymmetric magazine layout. Landscapes run wide, portraits narrow, rows step in and out. Photos "develop" from soft to sharp as they scroll in. |
-| `index` | Current (Index switch) | A typeset list of looks. With a mouse, the photo floats beside the pointer and tilts with its speed. On phones each row gets a thumbnail. |
-| `deck` | Past | A pile of prints. Drag or swipe the top one aside and it slides to the bottom. Look numbers are pencilled on the mat. |
+- `runway`: the home page strip, scrolled sideways.
+- `grid`: an asymmetric layout for the current looks.
+- `index`: a plain list of looks. Hovering shows the photo.
+- `deck`: a stack of prints for the past looks. Drag the top one away.
 
-Extras: `data-set` picks the list (`current` or `past`), `data-limit="12"` shows only the first 12, `data-href="current.html"` adds a "See all" link at the end of the runway.
+Other options: `data-set` picks the list (`current` or `past`), `data-limit="12"` shows only the first 12, and `data-href` adds a "See all" link.
 
-All four open the same **lightbox**. In Chrome, Edge and Safari 18+ the photo morphs from the page into full screen (the View Transitions API); elsewhere it fades. Arrow keys, swipe and Esc work.
+**Contact form.** The form doesn't send anything yet. To receive messages, create a free form at formspree.io and paste its address into `contact.html` as `data-endpoint="https://formspree.io/f/xxxxxx"`.
 
-## Micro-interactions, and where to find them
+**Instagram.** The links point to instagram.com. Replace them with your handle in the menu and footer of each page.
 
-- **Page load:** nothing moves. The masthead, titles and first photo are simply there when the page opens.
-- **Hero slideshow:** slow cross-fade and zoom, a timer line instead of dots, and a Pause button (required for auto-moving content). Starts paused for people who've turned on reduced motion.
-- **Page-to-page:** pages cross-fade instead of flashing white (`@view-transition`, §20). No JavaScript.
-- **Menu:** full-screen, links rise in sequence, hovering a link previews a photo.
-- **Header:** hides when you scroll down, comes back when you scroll up; a flavor dot reports the look in view.
-- **Links and buttons:** underlines draw in from the left; the round button fills with the current flavor.
-- **Grid/Index switch:** a pill slides between the two options; the layouts cross-fade.
-- **Contact form:** labels float up, a line draws under the field you're in, errors appear after you leave a field, and sending swaps the form for a thank-you.
-- **Powder grain:** a faint dusting over the whole site, like starch on mochi (§4).
+## Flavours
 
-Everything respects the "reduce motion" setting on phones and computers.
+Each look has a flavour, the colour of its mochi: matcha, sakura, mango, ube, black sesame, vanilla or kinako. The look in the middle of the screen sets the colours of the page, and the site fades to that colour.
 
-## Common edits
+## Motion and accessibility
 
-**Add a look:** put the photo in `IMG/`, then add one line to `js/looks.js` with its file name, title, flavor and pixel size (width and height in pixels, so the layout doesn't jump while it loads).
+- The hero slideshow has a Pause button. It starts paused for people who've asked for reduced motion.
+- Pages fade into each other. Browsers without that support just load normally.
+- The lightbox morphs the photo into full screen in current Chrome, Edge and Safari. Other browsers fade it.
+- Everything respects the reduce-motion setting.
 
-**Change a color:** `css/style.css`, section 2.
+## Browsers
 
-**Make the contact form send email:** create a free form at formspree.io, then paste its address into `contact.html`: `data-endpoint="https://formspree.io/f/xxxxxx"`. Until then the form says plainly that nothing was sent.
-
-**Instagram:** the links point to instagram.com; swap in your handle in each page's menu and footer.
-
-## Browser notes
-
-Built for current Chrome, Safari, Edge and Firefox. Browsers without the View Transitions API get plain fades in place of the morphing lightbox and page cross-fades. The galleries are drawn by JavaScript, so they need it switched on.
+Works in current Chrome, Safari, Edge and Firefox. The galleries need JavaScript.
