@@ -44,13 +44,15 @@
   const tagName = $('.flavor-name');
   let flavor = 'powder';   // what the header tag shows; the page itself may open already tinted
 
+  // The header tag is always on screen. Neutral sections read "Powder" rather than blanking it.
+  const flavorLabel = (f) => MM.flavors[f]?.name || 'Powder';
+  if (tagName) tagName.textContent = flavorLabel(root.dataset.flavor);
+
   MM.setFlavor = (f) => {
     if (!f || f === flavor || !MM.flavors[f]) return;
     flavor = f;
     root.dataset.flavor = f;
-    const name = MM.flavors[f].name;
-    tag?.classList.toggle('is-empty', !name);
-    if (name) swapText(tagName, name);
+    swapText(tagName, flavorLabel(f));
   };
 
   const middle = new IntersectionObserver((entries) => {
@@ -68,19 +70,8 @@
 
 
   /* 2 · Header ---------------------------------------------------------------- */
-  const header = $('.site-header');
-  const mast = $('.masthead');
-  let lastY = scrollY;
-  function onScroll() {
-    const y = scrollY;
-    const menuOpen = $('#menu')?.open;
-    header.classList.toggle('is-hidden', y > lastY && y > 140 && !menuOpen);
-    header.classList.toggle('is-scrolled', y > 24);
-    if (mast) header.classList.toggle('show-brand', mast.getBoundingClientRect().bottom < 24);
-    lastY = y;
-  }
-  addEventListener('scroll', onScroll, { passive: true });
-  onScroll();
+  // The header stays put: logo, flavor tag and Menu are always visible.
+  // (It used to hide on scroll-down and hold back the logo on the home page.)
 
 
   /* 3 · Menu ------------------------------------------------------------------ */

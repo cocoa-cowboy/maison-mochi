@@ -17,6 +17,7 @@
     5  Header          12  Grid gallery         19  Footer
     6  Menu            13  Index gallery        20  Page transitions
     7  Buttons, links  14  Deck gallery         21  Reduced motion
+                                                   22  Legibility
    ========================================================================== */
 
 
@@ -71,7 +72,7 @@
   --f-kinako: #c49c66;
 
   --paper: #faf8f4;
-  --muted: color-mix(in srgb, var(--ink) 68%, var(--ground));
+  --muted: color-mix(in srgb, var(--ink) 80%, var(--ground));
   --line: color-mix(in srgb, var(--ink) 18%, transparent);
 
   --serif: "Bodoni Moda", "Bodoni 72", Didot, "Times New Roman", serif;
@@ -145,7 +146,7 @@ button { font: inherit; color: inherit; }
 body::after {
   content: "";
   position: fixed; inset: 0; z-index: 60; pointer-events: none;
-  opacity: .22;
+  opacity: .08;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 -1.6 1.05'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
@@ -158,20 +159,15 @@ body::after {
   padding: 0 var(--pad);
   background: color-mix(in srgb, var(--ground) 88%, transparent);
   -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
-  transition: transform .6s var(--ease-out);
   view-transition-name: site-header;
 }
-.site-header.is-hidden { transform: translateY(-102%); }
+/* The header never hides or changes: logo, flavour tag and Menu are always there. */
 
 .brand {
   font: 400 21px/1 var(--serif);
   letter-spacing: .005em;
   color: inherit; text-decoration: none;
-  transition: opacity .5s var(--ease), transform .7s var(--ease-out);
 }
-/* On the home page the giant masthead is the brand; the small one waits */
-.is-home .site-header:not(.show-brand) .brand { opacity: 0; transform: translateY(8px); pointer-events: none; }
-.is-home .site-header:not(.is-scrolled) { background: transparent; -webkit-backdrop-filter: none; backdrop-filter: none; }
 
 .header-right { display: flex; align-items: center; gap: clamp(16px, 2.4vw, 32px); }
 
@@ -179,9 +175,7 @@ body::after {
 .flavor-tag {
   display: flex; align-items: center; gap: 8px; margin: 0;
   font-size: 14px; color: var(--muted);
-  transition: opacity .5s var(--ease);
 }
-.flavor-tag.is-empty { opacity: 0; }
 .flavor-name { display: inline-block; min-width: 4.5em; }
 
 .dot {
@@ -855,3 +849,41 @@ dialog.lb.is-plain[open] { animation: lb-in .45s var(--ease-out); }
   /* the hero timer bar is a progress indicator, not decoration: keep it */
   .hero .hp-bar span.run { animation-duration: 6s !important; }
 }
+
+
+/* 22 · Legibility ----------------------------------------------------------
+   Bodoni Moda's hairlines get very thin at text sizes. The big display type
+   (masthead, page titles, menu) is untouched; everything below ~50px gets a
+   sturdier cut of the same face: a lower optical size ("opsz", thicker thin
+   strokes, wider spacing) and a touch more weight. Small interface text in
+   Hanken Grotesk is nudged up a size.                                       */
+
+/* text-size Bodoni: brand, captions, paragraphs */
+.brand, .site-footer .brand,
+.hero-cap .hc-title, .cap-title, .dk-cap .cap-title, .lb-cap .cap-title,
+.about-copy p, .contact-aside p, .dk-no {
+  font-weight: 500;
+  font-variation-settings: "opsz" 10;
+  letter-spacing: .012em;
+}
+.brand { font-size: 22px; }
+.hero-cap .hc-title { font-size: 22px; }
+.cap-title { font-size: 20px; }
+.dk-no { font-size: 17px; color: var(--muted); }
+.about-copy p, .contact-aside p { font-size: 21px; line-height: 1.64; }
+@media (max-width: 760px) { .about-copy p { font-size: 19px; } }
+
+/* mid-size Bodoni: lead paragraphs and list titles keep their elegance, a little sturdier */
+.lede, .about-copy .lede, .ix-title, .sent h2 {
+  font-weight: 450;
+  font-variation-settings: "opsz" 28;
+}
+.about-copy .lede { letter-spacing: -.012em; }
+
+/* small interface text */
+.hero-intro, .hero-side { font-size: 16px; }
+.hero-cap .hc-flavor, .hero-progress, .flavor-tag, .cap-meta,
+.ix-num, .ix-flavor, .lb-count, .dk-count,
+.site-footer small, .form-foot p, .field .err, .menu-list a sup { font-size: 15px; }
+.menu-btn, .tbtn, .btn, .switch button { font-size: 16px; }
+.hero-intro, .hero-progress, .hero-cap .hc-flavor, .cap-meta { font-weight: 450; }
