@@ -83,7 +83,7 @@
 
   --pad: clamp(20px, 4.4vw, 64px);
   --gutter: clamp(12px, 2vw, 28px);
-  --header-h: 68px;
+  --header-h: calc(68px + env(safe-area-inset-top, 0px));
 
   transition: --ground 1.1s var(--ease), --ink 1.1s var(--ease), --accent 1.1s var(--ease);
 }
@@ -193,7 +193,7 @@ body::after {
 }
 
 @media (max-width: 640px) {
-  :root { --header-h: 60px; }
+  :root { --header-h: calc(60px + env(safe-area-inset-top, 0px)); }
   .flavor-name { display: none; }
 }
 
@@ -914,3 +914,19 @@ html { background: var(--ground); }
   .statement .u-wrap .u { padding-bottom: 5px; }
   .site-footer nav { gap: 28px; }
 }
+
+
+/* 24 · Header in the phone status-bar area ---------------------------------
+   The page now runs edge to edge (viewport-fit=cover). The header grows by
+   the safe-area inset and fills it with page colour, so photos never show
+   above it. The ::before is a fallback for browsers that inset fixed items. */
+.site-header { padding-top: env(safe-area-inset-top, 0px); }
+.site-header::before {
+  content: ""; position: absolute; left: 0; right: 0; bottom: 100%; height: 120px;
+  background: var(--ground); pointer-events: none;
+}
+.menu-top { padding-top: env(safe-area-inset-top, 0px); }
+.lb-inner { padding-top: calc(8px + env(safe-area-inset-top, 0px)); }
+/* the header Menu button is a button, not a text link: no resting underline */
+.menu-btn .u { background-size: 0 1px; }
+.menu-btn:hover .u, .menu-btn:focus-visible .u { background-size: 100% 1px; }
