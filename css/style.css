@@ -930,3 +930,21 @@ html { background: var(--ground); }
 /* the header Menu button is a button, not a text link: no resting underline */
 .menu-btn .u { background-size: 0 1px; }
 .menu-btn:hover .u, .menu-btn:focus-visible .u { background-size: 100% 1px; }
+
+
+/* 25 · iPhone Safari: keep the page out of the status-bar strip ---------------
+   Safari on iPhone lets page content scroll under the status bar, and a fixed
+   header can't cover that strip, so photos showed above the header. Here the
+   page scrolls inside the body instead, which starts below the status bar; the
+   strip stays plain page colour. Only Safari gets this (see the head script):
+   Chrome and desktop scroll the window as before. */
+.ios-safari { overflow: hidden; height: 100%; background: var(--ground); --header-h: 68px; }
+@media (max-width: 640px) { .ios-safari { --header-h: 60px; } }
+.ios-safari body {
+  position: fixed; inset: env(safe-area-inset-top, 0px) 0 0 0;
+  overflow-x: hidden; overflow-y: auto; -webkit-overflow-scrolling: touch;
+  scroll-padding-top: calc(var(--header-h) + 16px);
+}
+.ios-safari:has(dialog[open]) body { overflow: hidden; }
+.ios-safari .site-header { top: env(safe-area-inset-top, 0px); padding-top: 0; height: var(--header-h); }
+.ios-safari .hero { height: calc(100svh - env(safe-area-inset-top, 0px)); }

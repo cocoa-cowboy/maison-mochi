@@ -10,7 +10,7 @@
   <link rel="stylesheet" href="css/style.css">
   <!-- Mark that JavaScript is on (so entrance animations can start hidden),
        with a safety net that shows everything after 3 seconds regardless. -->
-  <script>document.documentElement.classList.add('js','is-arriving');setTimeout(function(){document.documentElement.classList.add('is-ready');document.documentElement.classList.remove('is-arriving')},3000);</script>
+  <script>document.documentElement.classList.add('js','is-arriving');var u=navigator.userAgent;if(/iPhone|iPod/.test(u)&&/Safari/.test(u)&&!/CriOS|FxiOS|EdgiOS|OPiOS|GSA\//.test(u))document.documentElement.classList.add('ios-safari');setTimeout(function(){document.documentElement.classList.add('is-ready');document.documentElement.classList.remove('is-arriving')},3000);</script>
   <script src="js/looks.js" defer></script>
   <script src="js/galleries.js" defer></script>
   <script src="js/main.js" defer></script>
