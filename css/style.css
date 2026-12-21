@@ -353,7 +353,7 @@ a:hover > .u, button:hover > .u, .u:hover, .u:focus-visible { background-size: 1
 .hero {
   --mast: calc((100vw - 2 * var(--pad)) / 5.86);
   height: 100svh; min-height: 620px;
-  display: grid; grid-template-rows: auto minmax(0, 1fr);
+  display: grid; grid-template-rows: minmax(0, 1fr);
   gap: clamp(14px, 2vw, 28px);
   padding: calc(var(--header-h) - 12px) var(--pad) clamp(20px, 3vw, 36px);
 }
@@ -948,3 +948,6 @@ html { background: var(--ground); }
 .ios-safari:has(dialog[open]) body { overflow: hidden; }
 .ios-safari .site-header { top: env(safe-area-inset-top, 0px); padding-top: 0; height: var(--header-h); }
 .ios-safari .hero { height: calc(100svh - env(safe-area-inset-top, 0px)); }
+
+/* 26 · Large masthead removed from the home page for now; the h1 stays for screen readers and search. */
+.sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
